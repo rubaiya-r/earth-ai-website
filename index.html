@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth AI - Building Your Future With AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Futuristic Gradient -->
+    <!-- Application Structure Plan: A single-page, thematic structure is used to guide the user through a compelling narrative. The flow is: 1) Hero section to establish the brand. 2) Core Solutions to showcase services. 3) Mission section ("The Bridge") to build trust. 4) Expertise section to demonstrate authority. 5) Call-to-action to drive engagement. This is more effective than a simple document as it creates a journey for the user, making the information more digestible and impactful. -->
+    <!-- Visualization & Content Choices: Content from the Notion page is mapped to interactive web components. Key services are presented as cards for clarity. The mission statement is given its own section to emphasize its importance. No charts are needed, as the content is qualitative. The focus is on a clean, high-tech aesthetic to match the brand. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #E5E7EB;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #2AE4F3, #9E2AF3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-glow {
+            box-shadow: 0 0 150px 50px rgba(42, 228, 243, 0.15);
+        }
+        .card-glow {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-glow:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(158, 42, 243, 0.2) 0%, rgba(158, 42, 243, 0) 70%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .card-glow:hover:before {
+            opacity: 1;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #2AE4F3, #9E2AF3);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-black/50 backdrop-blur-sm sticky top-0 z-50 w-full border-b border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#hero" class="text-2xl font-bold gradient-text">Earth AI</a>
+                </div>
+                <nav class="hidden md:flex md:space-x-10">
+                    <a href="#solutions" class="nav-link text-gray-300 hover:text-white font-medium">Solutions</a>
+                    <a href="#mission" class="nav-link text-gray-300 hover:text-white font-medium">Our Mission</a>
+                    <a href="#expertise" class="nav-link text-gray-300 hover:text-white font-medium">Expertise</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-white font-medium">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="relative py-32 md:py-48 text-center overflow-hidden">
+            <div class="absolute inset-0 hero-glow"></div>
+            <div class="relative container mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white">
+                    <span class="gradient-text">Building Your Future</span> With AI
+                </h1>
+                <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-gray-400">
+                    We are the architects of tomorrow's solutions. At Earth AI, we believe in the power of intelligent systems to transform the way we work, create, and grow.
+                </p>
+                <div class="mt-12">
+                    <a href="#solutions" class="bg-white text-black font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-200 transition-all duration-300">Explore Our Solutions</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="py-20 md:py-32 bg-gray-900/50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">Our Core Solutions</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-400">We don’t just provide AI; we build a future where innovation is at your fingertips. Our services are designed to be seamless, scalable, and smart.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card-glow bg-gray-900 p-8 rounded-2xl border border-gray-800">
+                        <div class="text-4xl mb-4">🔗</div>
+                        <h3 class="text-2xl font-bold text-white">AI Integration</h3>
+                        <p class="mt-2 text-gray-400">Connecting your existing tools and data to create a unified, intelligent ecosystem.</p>
+                    </div>
+                    <div class="card-glow bg-gray-900 p-8 rounded-2xl border border-gray-800">
+                        <div class="text-4xl mb-4">⚙️</div>
+                        <h3 class="text-2xl font-bold text-white">Automation</h3>
+                        <p class="mt-2 text-gray-400">Building automated workflows that free up your team to focus on what matters most.</p>
+                    </div>
+                    <div class="card-glow bg-gray-900 p-8 rounded-2xl border border-gray-800">
+                        <div class="text-4xl mb-4">🌍</div>
+                        <h3 class="text-2xl font-bold text-white">Real-world Solutions</h3>
+                        <p class="mt-2 text-gray-400">Delivering tangible results for complex problems, from logistics to creative design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mission" class="py-20 md:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <div class="text-5xl mb-6">🤖</div>
+                    <h2 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">The Bridge Between Humans and Machines</h2>
+                    <p class="mt-6 max-w-3xl mx-auto text-xl text-gray-400">
+                        Our philosophy is simple: we don’t replace people — <span class="gradient-text font-semibold">we elevate them.</span> Earth AI is the bridge between human brilliance and machine intelligence, empowering you to solve, create, and grow with unprecedented speed and precision.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="expertise" class="py-20 md:py-32 bg-gray-900/50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">Our Expertise</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-400">Our team specializes in a range of cutting-edge AI technologies, ensuring you have the right solution for every challenge. We turn innovation into action.</p>
+                </div>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-bold text-white">AIaaS</h3>
+                        <p class="mt-2 text-gray-400">Access powerful, pre-built AI models with a simple subscription.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-bold text-white">Agentic AI</h3>
+                        <p class="mt-2 text-gray-400">Autonomous agents that can plan, reason, and execute tasks on their own.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-bold text-white">Generative AI</h3>
+                        <p class="mt-2 text-gray-400">Systems that create new content, from code and designs to text and media.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 md:py-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-extrabold tracking-tight text-white">Build Your Future with AI <span class="gradient-text">Now!</span></h2>
+                <p class="mt-6 max-w-2xl mx-auto text-lg md:text-xl text-gray-400">
+                    Ready to get started? We're here to help you navigate the future of intelligence. Let's build something incredible together.
+                </p>
+                <div class="mt-12">
+                     <a href="mailto:contact@earth-ai.example.com" class="bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-bold py-4 px-10 rounded-lg text-xl hover:opacity-90 transition-opacity duration-300">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-gray-500">
+            <p>&copy; 2025 Earth AI. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main > section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
